@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kitroom — Equipment tracker</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i aria-hidden="true">✳</i> Kitroom</strong
+        ><span id="connection" role="status"></span
+        ><button id="account">Sign in</button>
+      </nav>
+      <div class="hero">
+        <div>
+          <h1>Equipment</h1>
+          <p id="summary">Track what’s available, in use or being repaired.</p>
+          <button class="primary" id="action">Open shared demo ↗</button>
+        </div>
+        <div class="art">
+          <svg viewBox="0 0 460 300" aria-hidden="true">
+            <path
+              d="M-20 275C140 300 365 50 202 45S25 298 293 244Q473 210 497 12"
+              fill="none"
+              stroke="white"
+              stroke-width="8"
+              stroke-linecap="round"
+            /></svg
+          ><img
+            src="/camera.svg"
+            alt="Illustration of a silver Kitroom camera"
+          />
+        </div>
+      </div>
+    </header>
+    <main hidden>
+      <div class="tools">
+        <h2>Inventory <small id="count"></small></h2>
+        <input
+          id="search"
+          type="search"
+          aria-label="Search equipment"
+          placeholder="Search name or type"
+        /><select id="filter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+        </select>
+      </div>
+      <div class="row labels">
+        <span>Equipment name</span><span>Type</span><span>Status</span
+        ><span>Actions</span>
+      </div>
+      <section id="list" aria-label="Equipment"></section>
+    </main>
+    <section id="welcome">
+      <h2>Your own inventory</h2>
+      <p>
+        Create an account for a private list, or try the shared demo above.
+        Everyone in the demo can change its equipment.
+      </p>
+      <button id="signup">Create account ↗</button>
+    </section>
+    <dialog>
+      <form>
+        <div class="line">
+          <h2 id="title"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <button class="primary" id="submit"></button>
+      </form>
+    </dialog>
+    <p role="alert" hidden id="notice"></p>
+    <template id="item"
+      ><article class="row">
+        <b></b><span></span
+        ><select></select>
+        <div>
+          <button>Edit</button
+          ><button aria-label="Delete">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17" />
+            </svg>
+          </button>
+        </div></article
+    ></template>
+  </body>
+</html>
